@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo List</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Stack+Sans+Headline:wght@200..700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.css"
+      integrity="sha512-kJlvECunwXftkPwyvHbclArO8wszgBGisiLeuDFwNM8ws+wKIw0sv1os3ClWZOcrEB2eRXULYUsm8OVRGJKwGA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <style>
+      * {
+        font-family: "Stack Sans Headline", sans-serif;
+        /* margin: 0;
+        padding: 0; */
+        box-sizing: border-box;
+      }
+      .brdr {
+        border: 1px solid red;
+      }
+    </style>
+  </head>
+  <body class="max-w-[1600px] m-auto">
+    <div
+      class="px-2 flex items-center justify-between border-b border-gray-400"
+    >
+      <p class="text-[2rem] font-bold tracking-[3px]">
+        <span class="text-orange-500">T</span>odo
+      </p>
+      <i id="add-btn" class="ri-add-line text-[2rem] text-orange-500"></i>
+    </div>
+    <div
+      id="todo-input-container"
+      class="hidden fixed w-[90vw] m-auto p-3 max-w-[400px] top-[10%] left-[50%] translate-x-[-50%] bg-white rounded-2xl shadow-sm flex flex-col gap-4"
+    >
+      <div class="w-full">
+        <label for="todo-title">Title</label>
+        <input
+          id="todo-title"
+          name="todo-title"
+          type="text"
+          class="p-2 p-2 w-full text-2xl rounded-lg border-1 border-gray-400"
+        />
+      </div>
+      <div class="w-full">
+        <label for="todo-description">Description</label>
+        <textarea
+          name="todo-description"
+          id="todo-description"
+          type="text"
+          rows="2"
+          class="p-2 w-full text-2xl rounded-lg border-1 border-gray-400 mt-1"
+        ></textarea>
+      </div>
+      <div class="flex gap-3">
+        <button
+          id="save-btn"
+          class="cursor-pointer p-2 w-full text-sm rounded-lg border-1 border-green-400 bg-green-200"
+        >
+          Save
+        </button>
+        <button
+          id="close-btn"
+          class="cursor-pointer p-2 w-full text-sm rounded-lg border-1 border-gray-400 bg-gray-200"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+    <div id="todo-container" class="py-6 px-4 flex flex-col gap-3"></div>
+  </body>
+</html>
+<script src="index.js"></script>
